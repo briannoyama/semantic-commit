@@ -1,12 +1,8 @@
-
 # CHANGELOG 
 
-   - _0.0.4_  Correct format of Changelog
-
-   - _0.0.3_  Swap fix feat version positions
-
-   - _0.0.2_  Remove newline from end of branch
-
-   - _0.0.1_  Disable postcommit for non-semantic commits
-
-- _0.0.0_ Implement Semantic Commits
+   - *0.0.5*  Change italics to stars
+   - *0.0.4*  Correct format of Changelog
+   - *0.0.3*  Swap fix feat version positions
+   - *0.0.2*  Remove newline from end of branch
+   - *0.0.1*  Disable postcommit for non-semantic commits
+- *0.0.0* Implement Semantic Commits

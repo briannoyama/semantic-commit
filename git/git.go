@@ -86,7 +86,7 @@ func AddChange(v version.Version, s version.SemCommit) {
 		log.PanicOn(err, "unable to write to change log file: %v", err)
 	}
 
-	_, err = io.WriteString(file, fmt.Sprintf("%*s _%s_ %s", s.T*2, "-", v.String(), s.Msg))
+	_, err = io.WriteString(file, fmt.Sprintf("%*s *%s* %s", s.T*2, "-", v.String(), s.Msg))
 	log.PanicOn(err, "unable to write to change log file: %v", err)
 
 	if s.T == version.Major {
