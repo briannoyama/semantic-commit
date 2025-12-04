@@ -13,6 +13,8 @@ import (
 	"github.com/briannoyama/semantic-commit/version"
 )
 
+const CHANGELOG = "CHANGELOG.md"
+
 func Exec(args ...string) ([]byte, error) {
 	cmd := exec.Command("git", args...)
 	print(cmd.String(), "\n")
@@ -47,7 +49,7 @@ func Branch() string {
 func GetChangeLog() (string, []byte) {
 	out, _ := Exec("rev-parse", "--show-toplevel")
 	// Remove newline at end of out.
-	path := filepath.Join(string(out[:len(out)-1]), "CHANGELOG.md")
+	path := filepath.Join(string(out[:len(out)-1]), CHANGELOG)
 
 	contents, err := os.ReadFile(path)
 	if err == nil {

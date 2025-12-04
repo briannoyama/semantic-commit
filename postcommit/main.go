@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bytes"
 	"fmt"
 	"os/exec"
 
@@ -11,6 +12,12 @@ import (
 func main() {
 	git.Check()
 	// Add Changelog change to the prior commit.
+	status := git.ExecOrFail("status", "--short")
+	if !bytes.Contains(status, []byte(git.CHANGELOG)) {
+		// This commit did not update the changelog, ie. not semantic.
+		return
+	}
+
 	git.ExecOrFail("commit", "--amend", "--no-verify")
 	changelog, msg := git.GetLastChange()
 	lastV := git.LastTag()
