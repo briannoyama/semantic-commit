@@ -7,7 +7,7 @@ type SemCommit struct {
 	Msg string
 }
 
-var semKeys = []string{"BREAKING CHANGE:", "fix:", "feat:"}
+var semKeys = []string{"BREAKING CHANGE:", "feat:", "fix:"}
 
 func Parse(msg string) SemCommit {
 	for i, k := range semKeys {
