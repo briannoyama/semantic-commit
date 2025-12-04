@@ -79,14 +79,14 @@ func AddChange(v version.Version, s version.SemCommit) {
 	log.PanicOn(err, "unable to truncate change log file: %v", err)
 
 	if s.T == version.Major {
-		_, err = io.WriteString(file, fmt.Sprintf("\n# CHANGELOG \n## v%d \n\n", v.Id[version.Major]))
+		_, err = io.WriteString(file, fmt.Sprintf("# CHANGELOG \n## v%d \n\n", v.Id[version.Major]))
 		log.PanicOn(err, "unable to write to change log file: %v", err)
 	} else {
-		_, err = io.WriteString(file, "\n# CHANGELOG \n\n")
+		_, err = io.WriteString(file, "# CHANGELOG \n\n")
 		log.PanicOn(err, "unable to write to change log file: %v", err)
 	}
 
-	_, err = io.WriteString(file, fmt.Sprintf("%*s _%s_ %s\n", s.T*2, "-", v.String(), s.Msg))
+	_, err = io.WriteString(file, fmt.Sprintf("%*s _%s_ %s", s.T*2, "-", v.String(), s.Msg))
 	log.PanicOn(err, "unable to write to change log file: %v", err)
 
 	if s.T == version.Major {

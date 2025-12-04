@@ -1,6 +1,8 @@
 
 # CHANGELOG 
 
+   - _0.0.4_  Correct format of Changelog
+
    - _0.0.3_  Swap fix feat version positions
 
    - _0.0.2_  Remove newline from end of branch
