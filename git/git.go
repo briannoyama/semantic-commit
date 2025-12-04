@@ -43,7 +43,9 @@ func LastTag() version.Version {
 }
 
 func Branch() string {
-	return string(ExecOrFail("branch", "--show-current"))
+	branch := ExecOrFail("branch", "--show-current")
+	// Remove newline at end
+	return string(branch[:len(branch)-1])
 }
 
 func GetChangeLog() (string, []byte) {
