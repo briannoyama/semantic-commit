@@ -23,7 +23,7 @@ func Exec(args ...string) ([]byte, error) {
 
 func ExecOrFail(args ...string) []byte {
 	output, err := Exec(args...)
-	log.PanicOn(err, "failed to run git %s, %v", strings.Join(args, " "), err)
+	log.PanicOn(err, "failed to run git %s, %s, %v", strings.Join(args, " "), string(output), err)
 	return output
 }
 
