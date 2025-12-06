@@ -41,10 +41,10 @@ func main() {
 			git.ExecOrFail("reset", "--soft", "HEAD~1")
 			// reset the changelog
 			git.ExecOrFail("checkout", "HEAD", "--", changelog)
-			git.ExecOrFail("stash")
+			git.ExecOrFail("stash", "-S")
 			git.ExecOrFail("checkout", next)
 			git.ExecOrFail("branch", "-D", "__patch")
-			if exec.Command("git", "stash", "pop").Run() == nil {
+			if exec.Command("git", "stash", "pop", "--index").Run() == nil {
 				git.ExecOrFail("commit", "-m", string(msg))
 			} else {
 				print("CONFLICT: Unable to automatically apply patch.\n")
