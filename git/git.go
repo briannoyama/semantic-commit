@@ -71,7 +71,7 @@ func GetChangeLog() (string, []byte) {
 
 func GetLastChange() (string, []byte) {
 	path, contents := GetChangeLog()
-	return path, bytes.SplitAfterN(contents, []byte("\n"), 2)[0]
+	return path, bytes.SplitAfterN(contents, []byte("\n"), 3)[1]
 }
 
 func AddChange(v version.Version, s version.SemCommit) {
