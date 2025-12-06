@@ -30,7 +30,7 @@ func main() {
 	if v.IsPatchFor(lastV) {
 		v.Increment(version.Parse("feat: "))
 		branch := v.Branch()
-		sha := git.ExecOrFail("rev-parse", " --short", "HEAD")
+		sha := git.ExecOrFail("log", "-1", "--pretty=%H")
 		msg := git.ExecOrFail("log", "-1", "--pretty=%B")
 
 		if exec.Command("git", "checkout", branch) == nil {
