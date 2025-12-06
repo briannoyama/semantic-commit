@@ -34,14 +34,11 @@ func main() {
 		msg := git.ExecOrFail("log", "-1", "--pretty=%B")
 
 		if exec.Command("git", "checkout", branch).Run() == nil {
-			fmt.Printf("Apply changes to %s? (y/n)", branch)
-			response := ""
-			_, err := fmt.Scanln(&response)
-			if err == nil && response == "y" {
-				git.ExecOrFail("git", "cherrypick", " --no-commit", string(sha))
-				git.ExecOrFail("reset", "--hard", "HEAD", changelog)
-				git.ExecOrFail("commit", "-m", string(msg))
-			}
+			fmt.Printf("Applying patch to %s\n", branch)
+			git.ExecOrFail("cherry-pick", " --no-commit", string(sha))
+			// Reset the changelog
+			git.ExecOrFail("checkout", "HEAD", "--", changelog)
+			git.ExecOrFail("commit", "-m", string(msg))
 		}
 	}
 }

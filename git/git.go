@@ -79,12 +79,12 @@ func AddChange(v version.Version, s version.SemCommit) {
 	file, err := os.Create(path)
 	log.PanicOn(err, "unable to truncate change log file: %v", err)
 
-	log.WriteOrPanic(file, "# CHANGELOG \n\n ## v%d \n\n- (In Reverse Order) %s\n",
+	log.WriteOrPanic(file, "# CHANGELOG\n\n## v%d\n\n- (In Reverse Order) %s\n",
 		v.Id[version.Major], HEAD)
 	log.WriteOrPanic(file, "%*s _%s_ %s", (s.T>>1)*3, "-", v.String(), s.Msg)
 
 	if s.T == version.Major {
-		log.WriteOrPanic(file, "\n\n## v%d \n\n- (In Reverse Order) \n", v.Id[version.Major]-1)
+		log.WriteOrPanic(file, "\n\n## v%d\n\n- (In Reverse Order)\n", v.Id[version.Major]-1)
 	}
 
 	_, err = file.Write(contents)
