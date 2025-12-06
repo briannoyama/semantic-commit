@@ -48,7 +48,8 @@ func (v *Version) Increment(s SemCommit) bool {
 	}
 	if s.T != -1 {
 		v.Id[s.T] += 1
-		for i := range s.T {
+		// Clear out remaining version numbers
+		for i := s.T + 1; i < len(v.Id); i++ {
 			v.Id[i] = 0
 		}
 		return true
