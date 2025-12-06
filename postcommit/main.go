@@ -27,17 +27,22 @@ func main() {
 		git.ExecOrFail("tag", fmt.Sprintf("v%s", v.String()))
 	}
 
+	current := v.Branch()
 	if v.IsPatchFor(lastV) {
 		v.Increment(version.Parse("feat: "))
-		branch := v.Branch()
-		sha := git.ExecOrFail("log", "-1", "--pretty=%H")
+		next := v.Branch()
 		msg := git.ExecOrFail("log", "-1", "--pretty=%B")
 
-		if exec.Command("git", "checkout", branch).Run() == nil {
-			fmt.Printf("Applying patch to %s\n", branch)
-			git.ExecOrFail("cherry-pick", " --no-commit", string(sha))
-			// Reset the changelog
+		if exec.Command("git", "checkout", next).Run() == nil {
+			// next branch exists, create temporary branch
+			fmt.Printf("Applying patch to %s\n", next)
+			git.ExecOrFail("checkout", current)
+			git.ExecOrFail("checkout", "-b", "__patch")
+			git.ExecOrFail("reset", "--soft", "HEAD~1")
+			// reset the changelog
 			git.ExecOrFail("checkout", "HEAD", "--", changelog)
+			git.ExecOrFail("checkout", next)
+			git.ExecOrFail("branch", "-D", "__patch")
 			git.ExecOrFail("commit", "-m", string(msg))
 		}
 	}
