@@ -18,7 +18,6 @@ const (
 
 func Exec(args ...string) ([]byte, error) {
 	cmd := exec.Command("git", args...)
-	print(cmd.String(), "\n")
 	return cmd.Output()
 }
 
