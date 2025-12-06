@@ -73,7 +73,6 @@ func GetLastChange() (string, []byte) {
 }
 
 func AddChange(v version.Version, s version.SemCommit) {
-	print("Updating change")
 	path, contents := GetChangeLog()
 
 	file, err := os.Create(path)

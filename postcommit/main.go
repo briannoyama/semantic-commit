@@ -33,10 +33,12 @@ func main() {
 		next := v.Branch()
 		msg := git.ExecOrFail("log", "-1", "--pretty=%B")
 
-		if exec.Command("git", "checkout", next).Run() == nil {
-			// next branch exists, create temporary branch
-			fmt.Printf("Applying patch to %s\n", next)
+		if len(git.ExecOrFail("branch", "--list", next)) > 0 {
+			fmt.Printf("Attempting to apply patch to %s\n", next)
+			// check that it can be checked out
+			git.ExecOrFail("checkout", next)
 			git.ExecOrFail("checkout", current)
+			// next branch exists, create temporary branch
 			git.ExecOrFail("checkout", "-b", "__patch")
 			git.ExecOrFail("reset", "--soft", "HEAD~1")
 			// reset the changelog
