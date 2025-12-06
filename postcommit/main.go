@@ -33,7 +33,7 @@ func main() {
 		sha := git.ExecOrFail("log", "-1", "--pretty=%H")
 		msg := git.ExecOrFail("log", "-1", "--pretty=%B")
 
-		if exec.Command("git", "checkout", branch) == nil {
+		if exec.Command("git", "checkout", branch).Run() == nil {
 			fmt.Printf("Apply changes to %s? (y/n)", branch)
 			response := ""
 			_, err := fmt.Scanln(&response)
