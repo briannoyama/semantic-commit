@@ -41,9 +41,21 @@ func main() {
 			git.ExecOrFail("reset", "--soft", "HEAD~1")
 			// reset the changelog
 			git.ExecOrFail("checkout", "HEAD", "--", changelog)
+<<<<<<< Updated upstream
 			git.ExecOrFail("checkout", next)
 			git.ExecOrFail("branch", "-D", "__patch")
 			git.ExecOrFail("commit", "-m", string(msg))
+=======
+			git.ExecOrFail("stash")
+			git.ExecOrFail("checkout", next)
+			git.ExecOrFail("branch", "-D", "__patch")
+			if exec.Command("git", "stash", "pop").Run() == nil {
+				git.ExecOrFail("commit", "-m", string(msg))
+			} else {
+				print("CONFLICT: Unable to automatically apply patch.")
+				fmt.Printf("  (use \"git commit -m '%s'\" after fixing)", string(msg))
+			}
+>>>>>>> Stashed changes
 		}
 	}
 }
