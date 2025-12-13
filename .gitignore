@@ -1,4 +1,5 @@
 \.auto\.vim
 commit-msg
 post-commit
-
+on_save.sh
+Makefile
