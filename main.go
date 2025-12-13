@@ -18,7 +18,8 @@ func Exec(cmd string, args ...string) string {
 func main() {
 	if len(os.Args) == 2 && os.Args[1] == "install" {
 		path := Exec("go", "env", "GOPATH")
-		path = filepath.Join(path, "bin")
+		// Get rid of newline at end of path
+		path = filepath.Join(path[:len(path)-1], "bin")
 		Exec("cp", filepath.Join(path, "semantic-commitmsg"), ".git/commitmsg")
 		Exec("cp", filepath.Join(path, "semantic-postcommit"), ".git/postcommit")
 	} else {
