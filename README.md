@@ -32,7 +32,7 @@ When using `git commit -m "..."` semantic commit searches the commit for the fol
 - `feat:` triggers a minor relase. Creates a branch `v<Major>.<Minor+1>` before commit.
 - `fix:` triggers a patch. Attempts to apply the changes in the commit to every `v<Major>.<Minor>` branch where `Minor` is equal or greater to the current `Minor` branch for the current `Major` release.
 
-Conventional commits are auto-tagged with their corresponding `v<Major>.<Minor>.<Patch>`, creating a "release".
+Conventional commits are auto-tagged with their corresponding `v<Major>.<Minor>.<Patch>`, creating a "release". The commit messages are also added to the `CHANGELOG.md` file.
 
 To push all branches and tags use (and/or alias):
 
